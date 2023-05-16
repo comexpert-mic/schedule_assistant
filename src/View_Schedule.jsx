@@ -11,43 +11,75 @@ import Modal from 'react-bootstrap/Modal';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { Dropdown } from 'react-bootstrap';
+import axios from 'axios';
 
-import { Formik, Field, Form as FormikForm, ErrorMessage } from "formik";
+// import { Formik, Field, Form as FormikForm, ErrorMessage } from "formik";
 import * as Yup from "yup";
 
 const ExamScheduleTable = () => {
   const [ scheduleData, setScheduleData ] = useState( [] );
   const [ modalShow, setModalShow ] = React.useState( false );
 
-  useEffect( () => {
-    setScheduleData( data );
-  }, [] );
+  useEffect(() => {
+
+    async function fetchAlerts()
+    {
+      console.log("Recieved request for fetch view schedule")
+      try{
+        const response = await axios.post("http://localhost:5000/fetch_view_table",{});
+    
+        if(response.status === 200)
+        {
+          let dataval = response.data.schedulerecords
+  
+        //   dataval.sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+          setScheduleData( dataval )
+          
+        }
+        else if(response.status === 404)
+        {
+          
+        }
+        else{
+          // alert("Cannot Connect with Server")
+          return;
+        }
+    
+        }
+        catch(e)
+        {
+          alert(e)
+        }
+    }
+      fetchAlerts();
+    }, []);
 
   function MyVerticallyCenteredModal ( props ) {
     const ExamSchema = Yup.object().shape( {
       date: Yup.date().required( "Required" ),
-      time: Yup.string().required( "Required" ),
+      TimeSlot: Yup.string().required( "Required" ),
       course: Yup.string().required( "Required" ),
-      invigilator: Yup.string().required( "Required" ),
-      hall: Yup.string().required( "Required" ),
+      Invigilator: Yup.string().required( "Required" ),
+      Hall: Yup.string().required( "Required" ),
     } );
     const [ exams, setExams ] = useState( [] );
 
     const initialValues = {
       date: "",
-      time: "",
+      TimeSlot: "",
       course: "",
-      invigilator: "",
-      hall: "",
+      Invigilator: "",
+      Hall: "",
     };
 
     const handleSubmit = ( values, { resetForm } ) => {
       const newExam = {
         date: values.date,
-        time: values.time,
+        TimeSlot: values.TimeSlot,
         course: values.course,
-        invigilator: values.invigilator,
-        hall: values.hall,
+        Invigilator: values.Invigilator,
+        Hall: values.Hall,
       };
       setExams( [ ...exams, newExam ] );
       resetForm();
@@ -125,10 +157,10 @@ const ExamScheduleTable = () => {
   // create function to sort the data based on time
   const sortDataTime = () => {
     const sortedData = scheduleData.sort( ( a, b ) => {
-      if ( a.time < b.time ) {
+      if ( a.TimeSlot < b.TimeSlot ) {
         return -1;
       }
-      if ( a.time > b.time ) {
+      if ( a.TimeSlot > b.TimeSlot ) {
         return 1;
       }
       return 0;
@@ -153,10 +185,10 @@ const ExamScheduleTable = () => {
   // create function to sort the data based on invigilator
   const sortDataInvigilator = () => {
     const sortedData = scheduleData.sort( ( a, b ) => {
-      if ( a.invigilator < b.invigilator ) {
+      if ( a.Invigilator < b.Invigilator ) {
         return -1;
       }
-      if ( a.invigilator > b.invigilator ) {
+      if ( a.Invigilator > b.Invigilator ) {
         return 1;
       }
       return 0;
@@ -167,10 +199,10 @@ const ExamScheduleTable = () => {
   // create function to sort the data based on hall
   const sortDataHall = () => {
     const sortedData = scheduleData.sort( ( a, b ) => {
-      if ( a.hall < b.hall ) {
+      if ( a.Hall < b.Hall ) {
         return -1;
       }
-      if ( a.hall > b.hall ) {
+      if ( a.Hall > b.Hall ) {
         return 1;
       }
       return 0;
@@ -180,8 +212,6 @@ const ExamScheduleTable = () => {
 
   return (
     <div className='schedule-container'>
-
-      <div className='h2'>View Exam Schedule</div>
 
       <div className='exam-schedule'>
         <table className='table table-striped'>
@@ -223,10 +253,10 @@ const ExamScheduleTable = () => {
             { scheduleData.map( schedule => (
               <tr key={ schedule.date }>
                 <td>{ schedule.date }</td>
-                <td>{ schedule.time }</td>
+                <td>{ schedule.TimeSlot }</td>
                 <td>{ schedule.course }</td>
-                <td>{ schedule.invigilator }</td>
-                <td>{ schedule.hall }</td>
+                <td>{ schedule.Invigilator }</td>
+                <td>{ schedule.Hall }</td>
               </tr>
             ) ) }
           </tbody>

@@ -17,6 +17,8 @@ import MenuItem from '@mui/material/MenuItem';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 
 import ExamScheduleTable from './View_Schedule';
+import FacultyScheduleTable from './View_Faculty_Sched';
+import EditProfile from './Edit_Profile';
 
 function FacultyDashboard() 
 {
@@ -54,6 +56,8 @@ function FacultyDashboard()
 
   const handlehome = () => {setActivePage("Home")}
 
+  const handleEdit = () => {setActivePage("Edit Profile")}
+
   const contentloader = () => {
     switch (activePage) {
       case 'Home':
@@ -68,9 +72,11 @@ function FacultyDashboard()
           </div>
         )
       case 'Your Schedule':
-        return <div>Hello</div>;
+        return <FacultyScheduleTable/>;
       case 'Exam TimeTable':
         return <ExamScheduleTable/>;
+      case "Edit Profile":
+        return <EditProfile/>
       default:
         return null;
     }
@@ -198,7 +204,7 @@ function FacultyDashboard()
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}
             >
-              <MenuItem key="Edit Profile" >
+              <MenuItem key="Edit Profile" onClick={handleEdit}>
                 <Typography textAlign="center">Edit Profile</Typography>
               </MenuItem>
 
